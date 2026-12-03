@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python_version: '3.12'
+          python-version: '3.12'
       - name: Build page
         run: |
           echo "<h1>Web Checker</h1><p>CI/CD ok, deployed at $(date -u)</p>"> index.html
