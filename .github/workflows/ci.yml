@@ -15,26 +15,26 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest -v
 
-deploy:
-  needs: test
-  runs-on: ubuntu-latest
-  permissions:
-    pages: write
-    id-token: write
-  envionment:
-    name: github-pages
-    url: ${{steps.deployment.outputs.page_url}}
-  steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
-      with:
-        python_version: '3.12'
-    - name: Build page
-      run: |
-        echo "<h1>Web Checker</h1><p>CI/CD ok, deployed at $(date -u)</p>"> index.html
-    - uses: actions/configure-pages@v5
-    - uses: actions/upload-pages-artifact@v3
-      with:
-        path: .
-    - uses: actions/deploy-pages@v4
-      id: deployment
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{steps.deployment.outputs.page_url}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python_version: '3.12'
+      - name: Build page
+        run: |
+          echo "<h1>Web Checker</h1><p>CI/CD ok, deployed at $(date -u)</p>"> index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        id: deployment
